@@ -13,7 +13,15 @@ fetch("https://raw.githubusercontent.com/gundaIf/seeing/8b4d7ea369a751b663dab144
     '<link rel="icon" href="https://cdn.blot.im/blog_e9e46454a86f4b50aded8710a3e59817/_avatars/c5a1db36-3051-4d3e-b5da-bb6bf31b219d.jpg" type="image/x-icon">',
     '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
   );
-  html = html.split('～への入り口 ✴︎ Deen David').join('Deen’s Digital Plot ✿');
+  html = html.replace(
+    '<title>Seeing · ～への入り口 ✴︎ Deen David</title>',
+    '<title>Seeing · Deen’s Digital Plot ✿</title>'
+  );
+  html = html.replace(
+    '<h1 class="site-title"><a href="https://deeeen.xyz/">～への入り口 ✴︎ Deen David</a></h1>',
+    '<h1 class="site-title"><a href="https://deeeen.xyz/">Deen’s Digital Plot <span class="blink" aria-hidden="true"></span></a></h1>'
+  );
+  html = html.replace('</head>', '<style>.blink{display:inline-block;width:.5em;height:.5em;margin-left:.4em;vertical-align:.08em;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.85)}}@media (prefers-reduced-motion:reduce){.blink{animation:none;opacity:1;transform:none}}</style></head>');
   document.open();
   document.write(html);
   document.close();
